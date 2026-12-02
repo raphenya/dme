@@ -76,7 +76,7 @@ def validate_results(filepath, perc_identity=0, name='', type_match=''):
         return False
 
 
-def test_rgi_variant_with_mutation_R506S_model(dme):
+def test_dme_variant_with_mutation_R506S_model(dme):
 
     filename = "dadh.fasta"
     output_file = os.path.join(
@@ -90,7 +90,7 @@ def test_rgi_variant_with_mutation_R506S_model(dme):
         output_file, 99.9, 'dadh', 'Strict') == True and check_mutation(output_file_tab, "dadh", "R506S") == True
 
 
-def test_rgi_variant_with_mutation_S500C_model(dme):
+def test_dme_variant_with_mutation_S500C_model(dme):
 
     filename = "dadh.fasta"
     output_file = os.path.join(
