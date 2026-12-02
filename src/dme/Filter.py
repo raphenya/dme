@@ -72,13 +72,13 @@ class Filter(BaseModel):
 
     def async_func(self):
         p = multiprocessing.Process(target=self.worker, args=("homolog",))
-        # p2 = multiprocessing.Process(target=self.worker, args=("variant",))
+        p2 = multiprocessing.Process(target=self.worker, args=("variant",))
         # p3 = multiprocessing.Process(
         #     target=self.worker, args=("overexpression",))
         # p4 = multiprocessing.Process(target=self.process_rrna, args=("rrna",))
 
         p.start()
-        # p2.start()
+        p2.start()
         # p3.start()
         # p4.start()
 

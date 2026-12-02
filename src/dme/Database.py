@@ -1,6 +1,7 @@
 import subprocess
 from dme.settings import *
 from pathlib import Path
+from dme.hgvs_to_blast import parse_hgvs
 
 
 class Database(object):
@@ -92,7 +93,7 @@ class Database(object):
                 and os.path.exists(os.path.join(self.db, "{}.db.ntf".format(dbtype))) == True \
                 and os.path.exists(os.path.join(self.db, "{}.db.njs".format(dbtype))) == True \
                 and os.path.exists(os.path.join(self.db, "{}.db.ndb".format(dbtype))) == True \
-        and os.path.exists(os.path.join(self.db, "{}.db.nal".format(dbtype))) == True and large_db == True:
+            and os.path.exists(os.path.join(self.db, "{}.db.nal".format(dbtype))) == True and large_db == True:
             logger.info(f"blast large_db({large_db}) DB ({dbtype}) exists.")
             pass
         elif os.path.isfile(os.path.join(self.db, "{}db.fsa".format(dbtype))) == True and os.path.exists(os.path.join(self.db, "{}db.fsa".format(dbtype))) == True  \
@@ -148,7 +149,8 @@ class Database(object):
                         # model_type: protein homolog model
                         if j[i]['model_type_id'] == 54:
                             try:
-                                pass_bit_score = j[i]['model_param']['blastp_bit_score']['param_value']
+                                pass_bit_score = [p for p in j[i]["model_param"].values(
+                                ) if p["param_type"] == "BLASTP bit-score"][0]["param_value"]
                             except KeyError:
                                 logger.warning("No bitscore for model (%s, %s). DME will omit this model and keep running."
                                                % (j[i]['model_id'], j[i]['model_name']))
@@ -161,6 +163,47 @@ class Database(object):
                                             i, seq, pass_bit_score, j[i]['HMDM_name']))
                                         fout.write('%s\n' % (
                                             j[i]['model_sequences']['sequence'][seq]['{}_sequence'.format(dbtype)]['sequence']))
+                                except Exception as e:
+                                    logger.warning("No model sequences for model (%s, %s). DME will omit this model and keep running."
+                                                   % (j[i]['model_id'], j[i]['model_name']))
+                                    logger.info(
+                                        "Please let the HMDM Admins know! Email: raphenar@mcmaster.ca")
+                        # protein variant model
+                        if j[i]['model_type_id'] == 55:
+                            try:
+                                pass_bit_score = [
+                                    int(p["param_value"])
+                                    for p in j[i]["model_param"].values()
+                                    if p["param_type"] == "BLASTP bit-score"
+                                ][0]
+                            except KeyError:
+                                logger.warning("No bitscore for model (%s, %s). DME will omit this model and keep running."
+                                               % (j[i]['model_id'], j[i]['model_name']))
+                                logger.info(
+                                    "Please let the HMDM Admins know! Email: raphenar@mcmaster.ca")
+                            else:
+                                try:
+                                    snpList = [p["param_value"] for p in j[i]["model_param"].values(
+                                    ) if p["param_type"] == "single nucleotide variant"]
+                                    # convert hgvs to blast format
+                                    print("og snpList: {}".format(snpList))
+                                    snpList = [parse_hgvs(
+                                        mut).short for mut in snpList]
+                                    print("updated snpList: {}".format(snpList))
+                                except Exception as e:
+                                    logger.warning("No snp for model (%s, %s). DME will omit this model and keep running."
+                                                   % (j[i]['model_id'], j[i]['model_name']))
+                                    logger.info(
+                                        "Please let the HMDM Admins know! Email: raphenar@mcmaster.ca")
+                                    snpList = []  # reset
+
+                                try:
+                                    for seq in j[i]['model_sequences']['sequence']:
+                                        if len(snpList) > 0:
+                                            fout.write('>%s_%s | model_type_id: 55 | pass_bit_score: %s | SNP: %s | %s\n'
+                                                       % (i, seq, pass_bit_score, ','.join(snpList), j[i]['HMDM_name']))
+                                            fout.write('%s\n' % (
+                                                j[i]['model_sequences']['sequence'][seq]['protein_sequence']['sequence']))
                                 except Exception as e:
                                     logger.warning("No model sequences for model (%s, %s). DME will omit this model and keep running."
                                                    % (j[i]['model_id'], j[i]['model_name']))

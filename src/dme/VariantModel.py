@@ -79,7 +79,7 @@ class Variant(BaseModel):
                     pass_value = self.extract_nth_bar(alignment.title, 1)
                     # logger.info("pass_value: {}".format(pass_value))
 
-                    if model_type_id == 40293:
+                    if model_type_id == 55:
                         try:
                             true_pass_evalue = float(pass_value)
                         except ValueError:
@@ -175,20 +175,21 @@ class Variant(BaseModel):
                                                 sinsidedict["model_id"] = model_id
                                                 sinsidedict["pass_evalue"] = "n/a"
                                                 sinsidedict["pass_bitscore"] = pass_value
-                                                sinsidedict["ARO_accession"] = json_data[model_id]["ARO_accession"]
-                                                sinsidedict["ARO_name"] = json_data[model_id]["ARO_name"]
-                                                sinsidedict["ARO_category"] = json_data[model_id]["ARO_category"]
+                                                sinsidedict["HMDM_accession"] = json_data[model_id]["HMDM_accession"]
+                                                sinsidedict["HMDM_name"] = json_data[model_id]["HMDM_name"]
+                                                sinsidedict["HMDM_category"] = json_data[model_id]["HMDM_category"]
                                                 sinsidedict["evalue"] = hsp.expect
                                                 sinsidedict["max_identities"] = hsp.identities
+                                                sinsidedict["positives"] = hsp.positives
                                                 sinsidedict["bit_score"] = hsp.bits
                                                 sinsidedict["cvterm_id"] = json_data[model_id]["model_sequences"][
                                                     "sequence"][seq_in_model]["NCBI_taxonomy"]["NCBI_taxonomy_cvterm_id"]
                                                 sinsidedict["query"] = hsp.query
                                                 sinsidedict["match"] = hsp.match
                                                 sinsidedict["sequence_from_db"] = hsp.sbjct
-                                                sinsidedict["sequence_from_broadstreet"] = json_data[model_id][
+                                                sinsidedict["sequence_from_hmdm"] = json_data[model_id][
                                                     "model_sequences"]["sequence"][seq_in_model]["protein_sequence"]["sequence"]
-                                                sinsidedict["dna_sequence_from_broadstreet"] = json_data[model_id][
+                                                sinsidedict["dna_sequence_from_hmdm"] = json_data[model_id][
                                                     "model_sequences"]["sequence"][seq_in_model]["dna_sequence"]["sequence"]
                                                 if "partial" in json_data[model_id]["model_sequences"]["sequence"][seq_in_model]["dna_sequence"].keys():
                                                     sinsidedict["partial"] = json_data[model_id]["model_sequences"][
@@ -255,20 +256,21 @@ class Variant(BaseModel):
                                                 slinsidedict["pass_evalue"] = "n/a"
                                                 slinsidedict["pass_bitscore"] = pass_value
                                                 slinsidedict["model_id"] = model_id
-                                                slinsidedict["ARO_accession"] = json_data[model_id]["ARO_accession"]
-                                                slinsidedict["ARO_name"] = json_data[model_id]["ARO_name"]
-                                                slinsidedict["ARO_category"] = json_data[model_id]["ARO_category"]
+                                                slinsidedict["HMDM_accession"] = json_data[model_id]["HMDM_accession"]
+                                                slinsidedict["HMDM_name"] = json_data[model_id]["HMDM_name"]
+                                                slinsidedict["HMDM_category"] = json_data[model_id]["HMDM_category"]
                                                 slinsidedict["evalue"] = hsp.expect
                                                 slinsidedict["bit_score"] = hsp.bits
                                                 slinsidedict["max_identities"] = hsp.identities
+                                                slinsidedict["positives"] = hsp.positives
                                                 slinsidedict["cvterm_id"] = json_data[model_id]["model_sequences"][
                                                     "sequence"][seq_in_model]["NCBI_taxonomy"]["NCBI_taxonomy_cvterm_id"]
                                                 slinsidedict["query"] = hsp.query
                                                 slinsidedict["match"] = hsp.match
                                                 slinsidedict["sequence_from_db"] = hsp.sbjct
-                                                slinsidedict["sequence_from_broadstreet"] = json_data[model_id][
+                                                slinsidedict["sequence_from_hmdm"] = json_data[model_id][
                                                     "model_sequences"]["sequence"][seq_in_model]["protein_sequence"]["sequence"]
-                                                slinsidedict["dna_sequence_from_broadstreet"] = json_data[model_id][
+                                                slinsidedict["dna_sequence_from_hmdm"] = json_data[model_id][
                                                     "model_sequences"]["sequence"][seq_in_model]["dna_sequence"]["sequence"]
                                                 if "partial" in json_data[model_id]["model_sequences"]["sequence"][seq_in_model]["dna_sequence"].keys():
                                                     slinsidedict["partial"] = json_data[model_id]["model_sequences"][

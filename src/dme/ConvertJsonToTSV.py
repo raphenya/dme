@@ -204,18 +204,19 @@ class ConvertJsonToTSV(object):
                                 1, 2), reverse=True).pop(0)
 
                         ordered = [i for i in ordered]
-
-                        orf_seqs = {
-                            hit["orf_from"]: hit["orf_dna_sequence"]
-                            for hits in dme_data.values()
-                            for hit in hits.values()
-                            if hit["type_match"] in ("Perfect", "Strict")
-                        }
-
-                        orf_strains = self.get_strains(orf_seqs)
-
+                        orf_strains = {}
                         if "orf_dna_sequence" in dme_data[hsp][ordered[0]]:
                             dna = 1
+
+                            orf_seqs = {
+                                hit["orf_from"]: hit["orf_dna_sequence"]
+                                for hits in dme_data.values()
+                                for hit in hits.values()
+                                if hit["type_match"] in ("Perfect", "Strict")
+                            }
+
+                            orf_strains = self.get_strains(orf_seqs)
+
                         if "HMDM_category" in dme_data[hsp][ordered[0]]:
                             for aroctkey in dme_data[hsp][hit]["HMDM_category"]:
                                 cgList.append(str(
@@ -284,7 +285,7 @@ class ConvertJsonToTSV(object):
                                     else:
                                         best_snps = "n/a"
                                         other_snps = "n/a"
-                                elif dme_data[hsp][hit]["model_type_id"] in [40293, 40295]:
+                                elif dme_data[hsp][hit]["model_type_id"] in [55]:
                                     if "snp" in dme_data[hsp][ordered[0]]:
                                         for x in dme_data[hsp].values():
                                             if "snp" in x.keys():
@@ -422,7 +423,7 @@ class ConvertJsonToTSV(object):
                                     else:
                                         best_snps = "n/a"
                                         other_snps = "n/a"
-                                elif dme_data[hsp][hit]["model_type_id"] == 40293:
+                                elif dme_data[hsp][hit]["model_type_id"] == 55:
                                     if "snp" in dme_data[hsp][ordered[0]]:
                                         for x in dme_data[hsp].values():
                                             if "snp" in x.keys():
