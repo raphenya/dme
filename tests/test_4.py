@@ -27,7 +27,7 @@ def run_dme(dme, input_type, input_sequence, output_file):
         '--input_sequence', input_sequence,
         '--output_file', output_file,
         '--alignment_tool', alignment_tool,
-        '--clean',
+        # '--clean',
         '--include_loose',
         '--include_nudge',
         '--low_quality',
