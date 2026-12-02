@@ -1,3 +1,5 @@
+[![Python package](https://github.com/raphenya/dme/actions/workflows/python-package.yml/badge.svg)](https://github.com/raphenya/dme/actions/workflows/python-package.yml)
+
 # DME: The Drug Metabolising Enzyme software
 
 # Introduction
