@@ -58,7 +58,7 @@ python3 -m pip install /path/to/dme-1.0.0.tar.gz
 - NCBI BLAST 2.9.0
 - zlib
 - Prodigal 2.6.3
-- DIAMOND 0.8.36
+- DIAMOND 2.2.9
 - Biopython 1.78
 - filetype 1.0.0+
 - pytest 3.0.0+ 

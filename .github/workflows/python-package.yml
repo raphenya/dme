@@ -72,6 +72,11 @@ jobs:
         git clone --quiet https://bitbucket.org/genomicepidemiology/kma.git
         pushd kma && make --quiet && sudo mv kma /usr/bin && popd
 
+        echo "install diamond ..."
+        wget --quiet https://github.com/bbuchfink/diamond/releases/download/v2.2.9/diamond-linux64.tar.gz
+        tar xzf diamond-linux64.tar.gz
+        sudo mv diamond /usr/bin
+
     - name: Check versions
       run: |
           echo "=====> check versions installed ..."

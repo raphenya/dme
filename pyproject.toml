@@ -21,8 +21,7 @@ dependencies = [
   "matplotlib",
   "pysam",
   "seguid",
-  "pytest",
-  "diamond",
+  "pytest"
 ]
 
 [external]
