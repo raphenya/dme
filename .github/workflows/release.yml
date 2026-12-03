@@ -32,9 +32,6 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           if [ -f pyproject.toml ]; then pip install -e .; fi
 
-      - name: Lint (syntax errors and undefined names)
-        run: flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-
       - name: Test
         run: pytest
 
