@@ -3,9 +3,9 @@ requires = ["setuptools >= 61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "dme"
+name = "dme-app"
 description = "DME predicts bacterial drug-metabolizing genes in the draft and complete genomes."
-version = "1.0.3"
+version = "1.0.4"
 
 dependencies = [
   "joblib",
@@ -42,7 +42,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
-keywords = ["bacterial drug metabolism", "gene prediction", "dme", "enzyme", "dme-app", "drug transformation"]
+keywords = ["bacterial drug metabolism", "gene prediction", "enzyme", "dme-app", "drug transformation"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [project.scripts]
 dme = "dme:dme.main"

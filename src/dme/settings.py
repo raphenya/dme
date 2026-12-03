@@ -10,7 +10,7 @@ from Bio import SeqIO
 
 import importlib.metadata
 
-_METADATA = importlib.metadata.metadata('dme')
+_METADATA = importlib.metadata.metadata('dme-app')
 
 warnings.simplefilter('ignore', BiopythonDeprecationWarning)
 
