@@ -42,7 +42,7 @@ The DME analyzes genome or proteome sequences under three paradigms: **Perfect**
 The tool requires Python >= 3.11 and conda >= 4.12.0. The latest release can be installed directly from pip or this repository.
 
 ```
-pip install dme
+pip install dme-app
 ```
 
 or 
