@@ -86,7 +86,7 @@ def get_model(input_directory):
 
 def create_parser():
     parser = argparse.ArgumentParser(
-        prog="rgi wildhmdm_annotation", description='Creates HMDM annotations for RGI BWT from Variants or WildHMDM data')
+        prog="rgi wildhmdm_annotation", description='{} - {} - Variants Annotation. Creates HMDM annotations for RGI BWT from Variants or WildHMDM data'.format(APP_NAME, SOFTWARE_VERSION))
     parser.add_argument('-i', '--input_directory', dest="input_directory",
                         required=True, help="input directory for wildhmdm")
     parser.add_argument('-v', '--version', dest="version", required=True,

@@ -8,6 +8,10 @@ from Bio.Blast import NCBIXML
 from Bio.Seq import Seq
 from Bio import SeqIO
 
+import importlib.metadata
+
+_METADATA = importlib.metadata.metadata('dme')
+
 warnings.simplefilter('ignore', BiopythonDeprecationWarning)
 
 # ====================================================================================
@@ -57,7 +61,7 @@ logger.addHandler(stream_handler)
 LOCAL_DATABASE = os.path.join(os.getcwd(), "localDB")
 
 APP_NAME = "Drug Metabolising Enzyme (DME)"
-SOFTWARE_VERSION = "1.0.2"
+SOFTWARE_VERSION = _METADATA['Version']
 SOFTWARE_SUMMARY = 'Use the Drug Metabolising Enzyme (DME) to predict drug-metabolizing enzymes from protein or nucleotide \
 data based on homology models. Check https://hmdm.mcmaster.ca/download for software and data updates. \
 Receive email notification of monthly HMDM updates via the HMDM Mailing List \

@@ -16,9 +16,6 @@ from dme.kmer_query import HMDMkmers
 from dme.BWT import BWT
 from dme.Heatmap import Heatmap
 from dme.Baits import Baits
-import importlib.metadata
-
-_DISTRIBUTION_METADATA = importlib.metadata.metadata('dme')
 
 
 class MainBase(object):
@@ -53,13 +50,11 @@ class MainBase(object):
                ---------------------------------------------------------------------------------------
                hmdm_annotation       Create fasta files with annotations from hmdm.json
                wildhmdm_annotation   Create fasta files with annotations from variants
-               baits_annotation      Create fasta files with annotations from baits (experimental)
-               remove_duplicates     Removes duplicate sequences (experimental)
                
                '''
 
         parser = argparse.ArgumentParser(prog="dme", description='{} - {}'.format(
-            APP_NAME, _DISTRIBUTION_METADATA['Version']), epilog=SOFTWARE_SUMMARY, usage=USAGE)
+            APP_NAME, SOFTWARE_VERSION), epilog=SOFTWARE_SUMMARY, usage=USAGE)
         parser.add_argument('command', choices=['main', 'tab', 'load', 'auto_load', 'clean', 'database', 'bwt', 'hmdm_annotation', 'wildhmdm_annotation'],
                             help='Subcommand to run')
 
@@ -77,7 +72,7 @@ class MainBase(object):
 
     def main_args(self):
         parser = argparse.ArgumentParser(
-            prog="dme main", description="{} - {} - Main".format(APP_NAME, _DISTRIBUTION_METADATA['Version']))
+            prog="dme main", description="{} - {} - Main".format(APP_NAME, SOFTWARE_VERSION))
         parser.add_argument('-i', '--input_sequence', dest="input_sequence", required=True,
                             help='input file must be in either FASTA (contig and protein) or gzip format! e.g myFile.fasta, myFasta.fasta.gz')
         parser.add_argument('-o', '--output_file', dest="output_file",
@@ -110,7 +105,7 @@ class MainBase(object):
                             choices=['wgs', 'plasmid', 'chromosome', 'NA'],
                             help="specify a data-type (default = NA)")
         parser.add_argument('-v', '--version', action='version', version="{}".format(
-            _DISTRIBUTION_METADATA['Version']), help="prints software version number")
+            SOFTWARE_VERSION), help="prints software version number")
         return parser
 
     def main_run(self, args):
@@ -124,7 +119,7 @@ class MainBase(object):
 
     def tab_args(self):
         parser = argparse.ArgumentParser(
-            prog="dme tab", description="{} - {} - Tab-delimited".format(APP_NAME, _DISTRIBUTION_METADATA['Version']))
+            prog="dme tab", description="{} - {} - Tab-delimited".format(APP_NAME, SOFTWARE_VERSION))
         parser.add_argument(
             '-i', '--afile', help='must be a dme json result file', required=True)
         return parser
@@ -272,7 +267,7 @@ class MainBase(object):
 
     def bwt_args(self):
         parser = argparse.ArgumentParser(
-            prog="dme bwt", description='Aligns metagenomic reads to HMDM and wildHMDM reference using kma and provide reports.')
+            prog="dme bwt", description="{} - {} - BWT ".format(APP_NAME, SOFTWARE_VERSION), epilog='Aligns metagenomic reads to HMDM and wildHMDM reference using kma and provide reports.')
         parser.add_argument('-1', '--read_one', required=True,
                             help="raw read one (qc and trimmied)")
         parser.add_argument('-2', '--read_two',
@@ -399,7 +394,7 @@ class MainBase(object):
 
     def galaxy_args(self):
         parser = argparse.ArgumentParser(prog="dme galaxy", description="{} - {} - Galaxy project wrapper".
-                                         format(APP_NAME, _DISTRIBUTION_METADATA['Version']), epilog=GALAXY_PROJECT_WRAPPER)
+                                         format(APP_NAME, SOFTWARE_VERSION), epilog=GALAXY_PROJECT_WRAPPER)
         parser.add_argument(
             '--galaxy_database', help='path to HMDM data and blast databases', required=True)
         parser.add_argument('--debug', dest="debug",
@@ -417,7 +412,7 @@ class MainBase(object):
 
     def database_args(self):
         parser = argparse.ArgumentParser(
-            prog="dme database", description="{} - {} - Database".format(APP_NAME, _DISTRIBUTION_METADATA['Version']))
+            prog="dme database", description="{} - {} - Database".format(APP_NAME, SOFTWARE_VERSION))
         parser.add_argument('-v', '--version', action='store_true',
                             required=True, help="prints data version number")
         parser.add_argument('--local', dest="local_database", action='store_true',

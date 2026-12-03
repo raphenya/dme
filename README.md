@@ -97,17 +97,30 @@ usage: dme <command> [<args>]
                main     Runs dme application
                tab      Creates a Tab-delimited from dme results
 
+               ---------------------------------------------------------------------------------------
+               Metagenomic
+               ---------------------------------------------------------------------------------------
+
+               bwt     Runs dme application using short-read sequences
+               
+               ---------------------------------------------------------------------------------------
+               Annotations
+               ---------------------------------------------------------------------------------------
+               hmdm_annotation       Create fasta files with annotations from hmdm.json
+               wildhmdm_annotation   Create fasta files with annotations from variants
+               
                
 
 Drug Metabolising Enzyme (DME) - 1.0.0
 
 positional arguments:
-  {main,tab,load,auto_load,clean,database}
+  {main,tab,load,auto_load,clean,database,bwt,hmdm_annotation,wildhmdm_annotation}
                         Subcommand to run
 
 options:
   -h, --help            show this help message and exit
 
-Use the Drug Metabolising Enzyme (DME) to predict drug-metabolizing enzymes from protein or nucleotide data based on homology models. Check https://hmdm.mcmaster.ca/download for software and data updates.
-Receive email notification of monthly HMDM updates via the HMDM Mailing List (https://mailman.mcmaster.ca/mailman/listinfo/hmdm-l)
+Use the Drug Metabolising Enzyme (DME) to predict drug-metabolizing enzymes from protein or nucleotide data based on homology models. Check
+https://hmdm.mcmaster.ca/download for software and data updates. Receive email notification of monthly HMDM updates via the HMDM Mailing List
+(https://mailman.mcmaster.ca/mailman/listinfo/hmdm-l)
 ```

@@ -3,6 +3,8 @@ import sys
 import json
 import csv
 import argparse
+from dme.settings import *
+
 """
 This script it used to create annotations and fasta
 """
@@ -79,7 +81,7 @@ def main(args):
 
 def create_parser():
     parser = argparse.ArgumentParser(
-        prog="rgi hmdm_annotation", description='Creates HMDM annotations for DME BWT from hmdm.json')
+        prog="rgi hmdm_annotation", description='{} - {} - Annotation. Creates HMDM annotations for DME BWT from hmdm.json'.format(APP_NAME, SOFTWARE_VERSION))
     parser.add_argument('-i', '--input', dest="input",
                         required=True, help="hmdm.json file")
     parser.add_argument('--ncbi', dest="ncbi", action="store_true",
