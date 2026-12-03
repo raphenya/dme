@@ -49,7 +49,7 @@ def run_dme(dme, read_one, read_two, aligner, threads, output_file):
         '--aligner', aligner,
         '--threads', threads,
         '--output_file', output_file,
-        '--clean',
+        # '--clean',
         '--debug',
         '--local'
     ]))
